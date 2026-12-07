@@ -3,19 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Personal website" />
-  <title>My Personal Website</title>
+  <meta name="description" content="Kalaivanan K - Robotics researcher building intelligent machines from mathematical first principles." />
+  <title>Kalaivanan K | Robotics Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .eyebrow { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-2); border:1px solid var(--border); border-radius:999px; padding:6px 14px; margin-bottom:18px; }
+    .equation { font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--muted); background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:12px 16px; margin:22px 0; }
+    .stats { display:flex; gap:28px; margin-top:28px; flex-wrap:wrap; }
+    .stat strong { display:block; font-size:26px; font-weight:800; }
+    .stat span { color:var(--muted); font-size:14px; }
+    .research-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .research-grid .card h3 { font-size:18px; }
+    .research-grid .card p { color:var(--muted); font-size:15px; margin:0; }
+    .icon { font-family:'JetBrains Mono',monospace; font-size:20px; color:var(--accent-2); margin-bottom:10px; display:block; }
+    .tag { display:inline-block; font-size:12px; font-weight:600; color:var(--accent-2); border:1px solid var(--border); border-radius:999px; padding:2px 10px; margin-bottom:10px; }
+    .section-sub { color:var(--muted); max-width:680px; margin:-6px 0 28px; }
+    .principles { padding-left:18px; margin:0; }
+    .principles li { margin-bottom:6px; }
+    @media (max-width:960px){ .research-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:640px){ .research-grid { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home">Kalaivanan</a>
+      <a class="brand" href="#home">Kalaivanan<span class="accent">.</span></a>
       <nav class="nav">
         <a href="#about">About</a>
+        <a href="#research">Research</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
         <button id="themeToggle" class="btn btn-ghost" aria-label="Toggle theme">Toggle</button>
@@ -26,85 +44,142 @@
     <section id="home" class="section hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <h1>Hi, I’m <span class="accent">Kalaivanan k</span></h1>
-          <p class="lead">I build useful, delightful experiences on the web.</p>
+          <span class="eyebrow">Robotics Researcher</span>
+          <h1>Hi, I'm <span class="accent">Kalaivanan K</span></h1>
+          <p class="lead">I build robots from first principles. Linear algebra, calculus, probability and control theory are my favourite tools, and I love turning equations into machines that move, sense and think.</p>
+          <div class="equation">&tau; = M(q)q&#776; + C(q, q&#775;)q&#775; + g(q)</div>
           <div class="cta">
-            <a class="btn btn-primary" href="#projects">View Projects</a>
-            <a class="btn btn-secondary" href="mailto:you@example.com">Get In Touch</a>
-            <a class="btn btn-secondary" id="resumeBtn" href="./resume.pdf" download>Download Resume</a>
+            <a class="btn btn-primary" href="#research">Explore My Research</a>
+            <a class="btn btn-secondary" href="#contact">Let's Collaborate</a>
+            <a class="btn btn-secondary" id="resumeBtn" href="./resume.pdf" download>Download CV</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>Math</strong><span>first, always</span></div>
+            <div class="stat"><strong>Theory</strong><span>to working hardware</span></div>
+            <div class="stat"><strong>Curious</strong><span>every single day</span></div>
           </div>
         </div>
         <div class="hero-media">
-          <img alt="Portrait" src="./assets/me/robothand.jpg" />
+          <img alt="Robotic hand reaching toward a glowing sphere" src="./assets/me/robothand.jpg" />
         </div>
       </div>
     </section>
     <section id="about" class="section">
       <div class="container two-col">
         <div>
-          <h2>About</h2>
-          <p>I’m a developer focused on creating fast, accessible websites and apps. I enjoy solving problems, crafting clean interfaces, and working across the stack.</p>
-          <p>My interests include web performance, user experience, and developer tooling.</p>
+          <h2>About Me</h2>
+          <p>I'm a young robotics researcher with a deep love for the mathematics that makes robots work. Instead of treating algorithms as black boxes, I like to derive them, understand why they work, and then build them from scratch.</p>
+          <p>My work sits where theory meets hardware: modelling robot kinematics and dynamics, designing controllers, estimating state under uncertainty and solving the optimization problems behind motion planning.</p>
+          <h3 style="margin-top:24px">How I work</h3>
+          <ul class="principles">
+            <li>Start from fundamentals and derive before I implement.</li>
+            <li>Verify ideas in simulation, then prove them on real robots.</li>
+            <li>Keep learning fast and share what I learn openly.</li>
+          </ul>
         </div>
         <div class="cards">
           <div class="card">
-            <h3>Skills</h3>
+            <h3>Mathematical Toolkit</h3>
             <ul class="pill-list">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>TypeScript</li>
-              <li>React</li>
-              <li>Node.js</li>
+              <li>Linear Algebra</li>
+              <li>Multivariable Calculus</li>
+              <li>Differential Equations</li>
+              <li>Probability &amp; Statistics</li>
+              <li>Optimization</li>
+              <li>Lie Groups SO(3)/SE(3)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Engineering Toolkit</h3>
+            <ul class="pill-list">
+              <li>Python</li>
+              <li>C++</li>
+              <li>MATLAB</li>
+              <li>ROS 2</li>
+              <li>Gazebo</li>
+              <li>NumPy / SciPy</li>
             </ul>
           </div>
           <div class="card">
             <h3>Currently</h3>
-            <p>Exploring modern frameworks, improving accessibility skills, and contributing to open source.</p>
+            <p>Deepening my understanding of control theory and state estimation, and implementing classic robotics algorithms from scratch.</p>
           </div>
         </div>
       </div>
     </section>
-    <section id="projects" class="section alt">
+    <section id="research" class="section alt">
+      <div class="container">
+        <h2>Research Interests</h2>
+        <p class="section-sub">The core areas I explore, all grounded in solid mathematics.</p>
+        <div class="research-grid">
+          <div class="card">
+            <span class="icon">q &rarr; x</span>
+            <h3>Kinematics &amp; Dynamics</h3>
+            <p>Rigid-body transforms, forward and inverse kinematics, Jacobians and equations of motion for manipulators and mobile robots.</p>
+          </div>
+          <div class="card">
+            <span class="icon">x&#775; = Ax + Bu</span>
+            <h3>Control Theory</h3>
+            <p>PID, state-space and optimal control (LQR, MPC), stability analysis and making robots behave reliably.</p>
+          </div>
+          <div class="card">
+            <span class="icon">p(x | z)</span>
+            <h3>State Estimation</h3>
+            <p>Bayesian filtering, Kalman filters and probabilistic methods for localization and sensor fusion under uncertainty.</p>
+          </div>
+          <div class="card">
+            <span class="icon">min f(x)</span>
+            <h3>Optimization &amp; Planning</h3>
+            <p>Convex optimization, trajectory optimization and motion planning that turns goals into smooth, feasible paths.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="section">
       <div class="container">
         <h2>Projects</h2>
+        <p class="section-sub">Hands-on work where the math becomes motion.</p>
         <div class="grid">
           <article class="project">
             <div class="project-body">
-              <h3>Project One</h3>
-              <p>A brief description of a notable project. What it does and why it matters.</p>
+              <span class="tag">Kinematics</span>
+              <h3>Robot Arm Kinematics from Scratch</h3>
+              <p>Deriving and implementing forward and inverse kinematics for a multi-link arm using DH parameters and Jacobians.</p>
             </div>
             <div class="project-actions">
-              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Demo</a>
               <a class="btn btn-ghost" href="#" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
           <article class="project">
             <div class="project-body">
-              <h3>Project Two</h3>
-              <p>Another project highlight. Keep it concise and impactful.</p>
+              <span class="tag">Control</span>
+              <h3>Balancing Robot Controller</h3>
+              <p>Modelling an inverted pendulum and comparing PID and LQR controllers in simulation and on hardware.</p>
             </div>
             <div class="project-actions">
-              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Demo</a>
               <a class="btn btn-ghost" href="#" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
           <article class="project">
             <div class="project-body">
-              <h3>Project Three</h3>
-              <p>A small tool, experiment, or contribution worth showcasing.</p>
+              <span class="tag">Estimation</span>
+              <h3>Kalman Filter Localization</h3>
+              <p>Fusing odometry and sensor data with an Extended Kalman Filter to track a mobile robot's pose.</p>
             </div>
             <div class="project-actions">
-              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Live</a>
+              <a class="btn btn-secondary" href="#" target="_blank" rel="noreferrer">Demo</a>
               <a class="btn btn-ghost" href="#" target="_blank" rel="noreferrer">Code</a>
             </div>
           </article>
         </div>
       </div>
     </section>
-    <section id="contact" class="section">
+    <section id="contact" class="section alt">
       <div class="container">
-        <h2>Contact</h2>
+        <h2>Let's Build Something</h2>
+        <p class="section-sub">Open to research collaborations, internships and conversations about robotics and mathematics.</p>
         <form class="contact-form" name="contact" netlify>
           <div class="field">
             <label for="name">Name</label>
@@ -118,20 +193,20 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
-          <button class="btn btn-primary" type="submit">Send</button>
+          <button class="btn btn-primary" type="submit">Send Message</button>
         </form>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Kalaivanan K</p>
+      <p>&copy; <span id="year"></span> Kalaivanan K &middot; Robotics from first principles</p>
       <div class="socials">
-        <a href="#" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.12-1.52-1.12-1.52-.92-.64.07-.63.07-.63 1.02.07 1.56 1.06 1.56 1.06.9 1.57 2.37 1.12 2.95.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.27 2.75 1.05.8-.23 1.65-.35 2.5-.35.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.43.2 2.49.1 2.75.64.72 1.02 1.63 1.02 2.75 0 3.95-2.34 4.81-4.57 5.06.36.32.69.95.69 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <a href="https://github.com/kalaivanank04" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.12-1.52-1.12-1.52-.92-.64.07-.63.07-.63 1.02.07 1.56 1.06 1.56 1.06.9 1.57 2.37 1.12 2.950.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.32.1-2.75 0 0 .84-.27 2.75 1.05.8-.23 1.65-.35 2.5-.35.85 0 1.7.12 2.5.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.43.2 2.49.1 2.75.64.72 1.02 1.63 1.02 2.75 0 3.95-2.34 4.81-4.57 5.06.36.32.69.95.69 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
         </a>
         <a href="#" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M6.94 8.5v12H3.47v-12h3.47zM5.2 3.5a2 2 0 1 1 0 4.01 2 2 0 0 1 0-4zM20.53 14.17v6.33h-3.47v-5.9c0-1.48-.53-2.5-1.86-2.5-1.02 0-1.63.69-1.9 1.37-.1.24-.12.57-.12.9v6.13H9.71s.05-9.95 0-10.99h3.47v1.56c.46-.71 1.27-1.72 3.09-1.72 2.26 0 4.26 1.47 4.26 4.63z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M6.94 8.5v12H3.47v-12h3.470zM5.2 3.5a2 2 0 1 1 0 4.01 2 2 0 0 1 0-4zM20.53 14.17v6.33h-3.47v-5.9c0-1.48-.53-2.5-1.86-2.5-1.02 0-1.63.69-1.9 1.37-.1.24-.12.57-.12.9v6.13H9.71s.05-9.95 0-10.99h3.47v1.56c.46-.71 1.27-1.72 3.09-1.72 2.26 0 4.26 1.47 4.26 4.630z"/></svg>
         </a>
       </div>
     </div>
